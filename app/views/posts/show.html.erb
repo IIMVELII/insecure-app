@@ -1,0 +1,13 @@
+<h1><%= @post.title %></h1>
+
+<% if @post.private %>
+  <p style="color: red;"> This is marked as PRIVATE</p>
+<% end %>
+
+<p><%= @post.content %></p>
+
+<hr>
+
+<%= link_to "⬅ Back", posts_path %> |
+<%= link_to "Edit", edit_post_path(@post) %> |
+<%= link_to "Delete", @post, method: :delete, data: { confirm: "Are you sure?" } %>
